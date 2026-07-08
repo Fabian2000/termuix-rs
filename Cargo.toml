@@ -1,0 +1,45 @@
+[workspace]
+# Only the library is a workspace member. The samples are local-only (kept out of
+# git and the published crate) and each carries its own `[workspace]` table, so they
+# build as standalone crates and are not part of this workspace.
+members = ["."]
+
+[package]
+name = "termuix"
+version = "0.1.2"
+edition = "2024"
+description = "A reactive terminal UI framework for Rust"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Fabian2000/termuix-rs"
+readme = "README.md"
+keywords = ["tui", "terminal", "ui", "reactive", "cli"]
+categories = ["command-line-interface"]
+# examples/ and samples/ are for local development only; never publish them.
+exclude = ["/examples", "/samples"]
+
+[lib]
+name = "termuix"
+
+[dependencies]
+unicode-width = "0.2"
+# Real per-language syntax highlighting for markdown code blocks. `fancy-regex`
+# keeps it pure-Rust (no oniguruma/C), so it stays all-platform. MIT licensed.
+syntect = { version = "5", default-features = false, features = ["default-fancy"] }
+# Image decoding + resizing for the `image` widget (half-block rendering). Only
+# pure-Rust codecs are enabled, so it stays all-platform. MIT/Apache licensed.
+image = { version = "0.25", default-features = false, features = [
+    "png",
+    "jpeg",
+    "gif",
+    "bmp",
+    "webp",
+] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_System_Console",
+] }

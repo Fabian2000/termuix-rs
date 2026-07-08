@@ -1,0 +1,6 @@
+/target
+
+# Local-only development crates and demos: kept off GitHub and out of the
+# published crate (they depend on the library by relative path).
+/examples/
+/samples/
